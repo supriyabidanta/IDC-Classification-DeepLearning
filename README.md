@@ -14,8 +14,10 @@ Average and standard deviation over five folds. Every patient is in the test set
 | CNN, SVD images | 0.913 ± 0.017 | 0.818 ± 0.022 | 0.832 ± 0.046 | 0.656 ± 0.162 | 0.780 ± 0.137 |
 | Two inputs, original + SVD | 0.902 ± 0.012 | 0.809 ± 0.025 | 0.823 ± 0.037 | 0.625 ± 0.138 | 0.774 ± 0.132 |
 | Two inputs, original twice (control) | 0.897 ± 0.007 | 0.814 ± 0.027 | 0.820 ± 0.042 | 0.620 ± 0.137 | 0.791 ± 0.143 |
+| Darkness of the patch, no model | 0.819 ± 0.041 | | | | |
 
 - Always answering IDC− would give an accuracy of 0.76, so AUC and balanced accuracy say more here.
+- Ranking patches by how dark they are already gives an AUC of 0.82, because tumour areas hold more dark-stained nuclei. The CNN adds about 0.10 to that.
 - The control has the same size as the combined model but gets the original image twice. The two score about the same, so the SVD images add little information.
 - Precision and recall change a lot between folds. With 31 patients, results depend on who is in the test set.
 
@@ -54,6 +56,7 @@ pip install -r requirements.txt
 python -m pytest             # quick checks
 python train.py              # all four models and five folds
 python summarize.py results  # results table
+python baseline.py           # score by darkness alone
 ```
 
 The full run took about an hour on four CPU cores, with four runs at a time. Use `--experiments` and `--folds` to run a part of it.
@@ -63,6 +66,7 @@ The full run took about an hour on four CPU cores, with four runs at a time. Use
 - 31 patients is a small sample, and all patches come from one dataset.
 - Each model was trained once per fold, for at most eight epochs, with no tuning.
 - The single-input and two-input models also differ in their final layers, so the gap between them is not only about the number of inputs.
+- Stain differences between slides are not corrected.
 - This is a research exercise and not a diagnostic tool.
 
 ## Author
