@@ -1,0 +1,37 @@
+{
+  "experiment": "two_input_svd",
+  "fold": 1,
+  "threshold": 0.053403329104185104,
+  "test_patients": [
+    "8867",
+    "8975",
+    "8984",
+    "9041",
+    "9124"
+  ],
+  "test_patches": 6461,
+  "settings": {
+    "images": "Images",
+    "out": "results",
+    "experiments": [
+      "two_input_svd"
+    ],
+    "folds": [
+      1
+    ],
+    "svd_k": 10,
+    "epochs": 8,
+    "patience": 3,
+    "batch_size": 64,
+    "lr": 0.001,
+    "seed": 0
+  },
+  "auc": 0.8874878527114637,
+  "average_precision": 0.7567303586370787,
+  "accuracy": 0.8523448382603313,
+  "majority_accuracy": 0.749419594490017,
+  "balanced_accuracy": 0.7958242667170801,
+  "precision": 0.7152103559870551,
+  "recall": 0.6825200741198271,
+  "f1": 0.6984829329962073
+}

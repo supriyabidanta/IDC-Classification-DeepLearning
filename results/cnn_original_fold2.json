@@ -1,0 +1,39 @@
+{
+  "experiment": "cnn_original",
+  "fold": 2,
+  "threshold": 0.4961853623390198,
+  "test_patients": [
+    "8864",
+    "8918",
+    "8951",
+    "8955",
+    "8974",
+    "9035",
+    "9076"
+  ],
+  "test_patches": 6603,
+  "settings": {
+    "images": "Images",
+    "out": "results",
+    "experiments": [
+      "cnn_original"
+    ],
+    "folds": [
+      2
+    ],
+    "svd_k": 10,
+    "epochs": 8,
+    "patience": 3,
+    "batch_size": 64,
+    "lr": 0.001,
+    "seed": 0
+  },
+  "auc": 0.904354271375548,
+  "average_precision": 0.6050305175558757,
+  "accuracy": 0.7997879751628048,
+  "majority_accuracy": 0.7900954111767379,
+  "balanced_accuracy": 0.8513113140772715,
+  "precision": 0.512588512981904,
+  "recall": 0.9401154401154401,
+  "f1": 0.6634419551934827
+}
